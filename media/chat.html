@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="{{styleResetUri}}" rel="stylesheet">
+    <link href="{{styleVSCodeUri}}" rel="stylesheet">
+    <link href="{{styleMainUri}}" rel="stylesheet">
+    <title>RAGE Code Office</title>
+</head>
+<body>
+    <div id="chat-container">
+        <header>Office Manager V8</header>
+        <div id="flow-panel">
+            <div class="flow-panel-head">
+                <div class="flow-panel-title">Live Flow</div>
+                <div id="flow-subtitle">Waiting for a run</div>
+            </div>
+            <div id="flow-list">
+                <div class="flow-empty">No active run yet.</div>
+            </div>
+        </div>
+        <div id="messages">
+            <div class="msg msg-assistant">Welcome back. I am the Office Manager. How can I help you coordinate the engineering team today?</div>
+        </div>
+        <div id="status-container" class="hidden">
+            <div id="status-text">Thinking...</div>
+            <div class="spinner"></div>
+            <button id="stop-button">Stop</button>
+        </div>
+        <div id="input-container">
+            <textarea id="chat-input" placeholder="Talk to the Office Manager..." rows="1"></textarea>
+            <div id="input-actions">
+                <button id="web-search-toggle" type="button" aria-pressed="false">Search the Web</button>
+                <div class="mode-toggles">
+                    <button id="team-toggle" type="button" aria-pressed="false">Team</button>
+                    <button id="rage-toggle" type="button" aria-pressed="false">Rage</button>
+                    <button id="droidrage-toggle" type="button" aria-pressed="false">Droid Rage</button>
+                    <button id="solo-toggle" type="button" aria-pressed="false">Solo</button>
+                </div>
+                <button id="send-button">Send</button>
+            </div>
+            <div id="team-config" class="hidden">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                    <span style="font-size: 11px; opacity: 0.8;">Team Configuration</span>
+                    <button id="team-collapse-toggle" style="background:none; border:none; color:inherit; cursor:pointer; font-size:11px; opacity:0.8; padding: 0;">Collapse</button>
+                </div>
+                <div id="team-config-content">
+                    <label class="team-field" for="team-lead-select">
+                        <span>Lead</span>
+                        <select id="team-lead-select"></select>
+                    </label>
+                    <div class="team-field">
+                        <span>Advisors</span>
+                        <div id="team-advisor-list" class="team-advisor-list"></div>
+                    </div>
+                </div>
+            </div>
+            <div id="solo-config" class="hidden">
+                <label class="team-field" for="solo-model-select">
+                    <span>Model</span>
+                    <select id="solo-model-select"></select>
+                </label>
+            </div>
+        </div>
+    </div>
+    <script>window.__RAGE_TEAM_MODEL_OPTIONS__ = {{teamModelOptions}};</script>
+    <script src="{{scriptUri}}"></script>
+</body>
+</html>

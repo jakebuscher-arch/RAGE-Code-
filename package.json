@@ -1,0 +1,60 @@
+{
+  "name": "rage-code",
+  "displayName": "RAGE Code",
+  "publisher": "shiftwerx",
+  "description": "An AI-powered software company in your sidebar.",
+  "version": "8.0.0",
+  "type": "module",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.85.0",
+    "antigravity": "^1.0.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "rage-code-explorer",
+          "title": "RAGE Code V8",
+          "icon": "media/icon.png"
+        }
+      ]
+    },
+    "views": {
+      "rage-code-explorer": [
+        {
+          "id": "rage-code.sidebarView",
+          "type": "webview",
+          "name": "Office Manager"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node --test test/**/*.test.mjs",
+    "start:mcp": "node ./out/mcp-entry.js"
+  },
+  "devDependencies": {
+    "@types/node": "20.x",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.19.1",
+    "@typescript-eslint/parser": "^6.19.1",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "axios": "^1.6.7",
+    "dotenv": "^17.4.1"
+  }
+}

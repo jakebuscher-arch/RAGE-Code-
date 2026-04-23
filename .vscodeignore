@@ -1,0 +1,8 @@
+.env
+.vscode/**
+.gitignore
+tsconfig.json
+src/**
+node_modules/**
+rage-code-v8.vsix
+*.vsix
